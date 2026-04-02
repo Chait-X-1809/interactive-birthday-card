@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Tanu ✨</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@2.12.0/tsparticles.engine.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-basic@2.12.0/tsparticles.basic.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/tsparticles-interaction-particles-links@2.12.0/tsparticles.interaction.particles.links.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-move-base@2.12.0/tsparticles.move.base.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-shape-circle@2.12.0/tsparticles.shape.circle.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/tsparticles-updater-color@2.12.0/tsparticles.updater.color.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/tsparticles-updater-opacity@2.12.0/tsparticles.updater.opacity.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/tsparticles-updater-out-modes@2.12.0/tsparticles.updater.out-modes.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-updater-size@2.12.0/tsparticles.updater.size.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-preset-stars@2.12.0/tsparticles.preset.stars.min.js"></script>
+
+    <!-- Three.js for 3D Panda -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+
+<body>
+    <!-- Background layers -->
+    <div id="tsparticles"></div>
+    <div id="bg-gradient" class="bg-gradient"></div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="Blue-Yung-Kai.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="interactiveLayer"></div>
+
+    <!-- MAIN SCENE CONTAINER -->
+    <main id="scene-container">
+
+        <!-- SCENE 1: Universe Intro -->
+        <section id="scene1" class="scene active">
+            <div class="content-wrapper">
+                <h1 id="s1-text1" class="typewriter-text heading-font"></h1>
+                <h2 id="s1-text2" class="typewriter-text script-font mt-2"></h2>
+                <button id="btn-scene1" class="glowing-btn mt-4 hidden">✨ Tap to Begin ✨</button>
+            </div>
+        </section>
+
+        <!-- SCENE 2: Panda Scene -->
+        <section id="scene2" class="scene">
+            <div class="content-wrapper panda-container">
+                <div class="moon-glow"></div>
+                <!-- 3D Panda Canvas instead of GIF -->
+                <div id="threejsCanvas" style="width: 300px; height: 300px; position: relative; z-index: 1;"></div>
+                <div class="zzz-animation" id="zzzText">Zzz...</div>
+
+                <div class="speech-bubble hidden" id="pandaSpeech">
+                    Wait… today is Tanu's birthday!
+                </div>
+
+                <button id="btn-scene2" class="glowing-btn mt-4 hidden">Let's make it special 🎁</button>
+            </div>
+        </section>
+
+        <!-- SCENE 3: Sunset Card -->
+        <section id="scene3" class="scene">
+            <div class="content-wrapper">
+                <div class="glass-card">
+                    <p class="poetic-text">"Some people are rare."</p>
+                    <p class="poetic-text mt-2">"And somehow… the universe made one of them you."</p>
+                </div>
+                <button id="btn-scene3" class="glowing-btn mt-4 hidden">Continue 💫</button>
+            </div>
+        </section>
+
+        <!-- SCENE 4: Heart Puzzle -->
+        <section id="scene4" class="scene">
+            <div class="content-wrapper">
+                <h3 class="scene-title script-font mb-4">Tap the floating hearts...</h3>
+                <div class="puzzle-container" id="puzzleContainer">
+                    <div class="puzzle-heart" data-word="Kind">💖</div>
+                    <div class="puzzle-heart" data-word="Gorgeous">💖</div>
+                    <div class="puzzle-heart" data-word="Genuine">💖</div>
+                    <div class="puzzle-heart" data-word="Bright">💖</div>
+                    <div class="puzzle-heart" data-word="Stunning">💖</div>
+                </div>
+                <div id="big-heart-reveal" class="hidden mt-4">
+                    <div class="giant-heart active">💖</div>
+                    <button id="btn-scene4" class="glowing-btn mt-4">Reveal Message 💌</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 5: Letter Reveal -->
+        <section id="scene5" class="scene">
+            <div class="content-wrapper">
+                <div class="glass-card letter-card">
+                    <div id="letterText" class="letter-text poppins-text">It may be just another day for the world,
+                        but for me it feels different.
+
+                        Because today reminds me
+                        that someone as special as you
+                        exists in this universe.
+
+                        Your smile has a way of reaching places
+                        words could never touch,
+                        and whenever you’re around,
+                        everything seems a little brighter,
+                        a little more alive.
+
+                        Maybe that’s why your eyes
+                        always carry a kind of beauty
+                        that’s impossible to ignore.
+
+                        And your heart…
+                        it’s one of the most genuine things
+                        I’ve ever come across.
+
+                        I just want you to know
+                        that you truly matter.
+
+                        Not everyone may realize
+                        how amazing you are,
+                        but that doesn’t change the truth.
+
+                        All I wish is to see you happy,
+
+                        deserves nothing less.</div>
+                </div>
+                <!-- Button is triggered after letter finishes -->
+                <button id="btn-scene5" class="glowing-btn mt-4 hidden">Next ✨</button>
+            </div>
+        </section>
+
+        <!-- SCENE 6: Birthday Celebration -->
+        <section id="scene6" class="scene">
+            <div class="content-wrapper celebration-wrapper">
+
+                <!-- Surprise Gift Box -->
+                <div id="giftBox" class="gift-box mb-4">
+                    <div class="gift-lid"></div>
+                    <div class="gift-box-body"></div>
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                    <span class="tap-hint script-font">Tap to open... 🎁</span>
+                </div>
+
+                <!-- Hidden Image Container -->
+                <div class="image-container tilt-in mb-4" style="display: none;">
+                    <img src="tanu.png" alt="Tanu" class="birthday-girl-img">
+                </div>
+
+                <h1 class="celebration-title glowing-text-huge">HAPPY BIRTHDAY TANU 🎂</h1>
+                <h2 class="celebration-subtitle script-font mt-2">You deserve all the happiness in the universe.</h2>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
